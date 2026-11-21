@@ -48,7 +48,6 @@ end
 -- plugins {{{
 vim.pack.add({
     'https://github.com/ellisonleao/gruvbox.nvim.git',
-    'https://github.com/github/copilot.vim.git',
     'https://github.com/mbbill/undotree.git',
     'https://github.com/nvim-lua/plenary.nvim.git',
     'https://github.com/nvim-telescope/telescope.nvim',

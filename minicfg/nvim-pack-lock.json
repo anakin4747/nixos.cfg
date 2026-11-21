@@ -12,10 +12,6 @@
       "rev": "b4542f32f96f897e5ed142482bf8be1b53b7e8d8",
       "src": "https://github.com/anakin4747/anakins-cscope.nvim.git"
     },
-    "copilot.vim": {
-      "rev": "206011a8bc5078a02560d5c44177e9849e8f8d6c",
-      "src": "https://github.com/github/copilot.vim.git"
-    },
     "frenchcards.nvim": {
       "rev": "483035f98705592114068dc9334a6d177ef8b083",
       "src": "https://github.com/anakin4747/frenchcards.nvim.git"
