@@ -23,7 +23,7 @@
 
     lazygit = {
       enable = true;
-      settings = { gui = { showCommandLog = false; }; };
+      settings = { gui = { showCommandLog = false; border = "hidden"; }; };
     };
   };
 
