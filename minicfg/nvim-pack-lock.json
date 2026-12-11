@@ -25,7 +25,7 @@
       "src": "https://github.com/anakin4747/next_bufs.vim.git"
     },
     "nvim-treesitter": {
-      "rev": "de878155ca66c49b027b1380e4e60a6c665b2630",
+      "rev": "a9c4e1457e2e59f1b82c8f78dcdb3b2517555200",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter.git"
     },
     "plenary.nvim": {
