@@ -32,6 +32,7 @@
       };
 
       language-server-bitbake = pkgs.callPackage ./language-server-bitbake/package.nix {};
+      make-ls = pkgs.callPackage ./make-ls/package.nix {};
 
       scripts = pkgs.stdenv.mkDerivation {
         name = "scripts";
@@ -72,6 +73,7 @@
           lazygit
           lsof
           lua-language-server
+          make-ls
           jq
           nil
           nodejs_24
