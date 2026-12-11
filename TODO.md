@@ -77,3 +77,83 @@ cocogitto
 come up with a system to automate maintaining all the projects you want to show
 off on your github. obviously automated with dependabot and AI agents to bump
 versions and typical maintenance like that
+
+---
+
+Neovim plugin for playing music
+
+---
+
+Neovim review application that reuses the :<range> thing that :Ai has so that
+you can amend it in a review buffer where you can add your notes.
+
+---
+
+Neovim git plugin for good highlighting and more intelligent git signs for
+reviewing commits
+
+Like currently with git signs I only get the current unstaged changes, but how
+can I use that for reviewing older commits?
+
+You need to write your own git plugin obviousky reuse as much built-in
+functionality as possible
+
+---
+
+keep a tier list of every CLI tool you cover when you make youtube videos about
+the source code walkthroughs
+
+---
+
+make vimos have a better CVE tracking setup than ubuntu
+
+---
+
+write language servers for actual languages like a french language server
+
+It can give you diagnostics for improper grammar and the like
+Hover could provide definitions or translations to english
+
+This will give you a great opportunity to understand the structure of the
+language
+
+---
+
+cqfd fork that works how you want replace ini with something thats a little
+cleaner
+
+checks if init is necessary and does it automatically by default so you never
+need to manually run init, but still supports running it manually
+
+only support podman, for security reasons
+
+---
+
+Fix folding #if macros properly in vim everytime because its so inconsistent
+
+---
+
+kconfig menu but for templates
+
+Automate SECURITY.md generation, possibly from templates
+Add openssf score card integration template
+Add privateer + openssf CI template
+
+The templates will also include solutions for automated regular AI maintainers
+or like dependabot if thats easier
+
+---
+
+folding on PS1 in vim terminals like this for moving around your terminal
+
+```
+(nix) 2 master 13:45 $ bash -x configure
++--100 lines: sfdjhk-------------------
+(nix) master 13:45 $ ./configure --help
++--100 lines: sfdjhk-------------------
+(nix) master 13:45 $ ./co
+```
+
+It closes at your PS1 but also at the defaults of common shells so it will need
+to support this
+
