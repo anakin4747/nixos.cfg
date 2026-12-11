@@ -242,6 +242,7 @@ local server_commands = {
     kconfig = { 'kconfig-language-server' },
     lua = { 'lua-language-server' },
     make = { 'make-ls' },
+    meson = { 'mesonlsp', '--lsp' },
     nix = { 'nil' },
     python = { 'zuban', 'server' },
     rust = { 'rust-analyzer' },
