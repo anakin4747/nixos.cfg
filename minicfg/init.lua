@@ -16,6 +16,7 @@ local options = {
     laststatus = 0,
     list = true,
     number = true,
+    packlockfile = '$HOME/src/nixos.cfg/minicfg/nvim-pack-lock.json',
     path = '.,**',
     relativenumber = true,
     ruler = false,
