@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+
+ME=$0
+
+die() {
+    printf "\033[31m${ME}: error: %s\033[0m\n" "$*" >&2
+    exit 1
+}
+
+log() {
+    printf "\033[32m${ME}: %s\033[0m\n" "$*"
+}
+
+: "${SSH_HOST:=agents}"
+: "${SCAN_DEVICE:=pixma:04A9176D_37397B}"
+: "${LOCAL_PDF:=scan.pdf}"
+: "${REMOTE_PDF:=/tmp/scan_$$.pdf}"
+
+if [ $# -ne 0 ]; then
+    printf "usage: %s\n" "$ME" >&2
+    die "unexpected arguments"
+fi
+
+for program in ssh scp; do
+    if ! command -v "$program" > /dev/null 2>&1; then
+        die "required program not found: $program"
+    fi
+done
+
+if [ -d "$LOCAL_PDF" ]; then
+    die "output path is a directory: $LOCAL_PDF"
+fi
+
+log "checking remote scanimage"
+if ! ssh "$SSH_HOST" "command -v scanimage" > /dev/null 2>&1; then
+    die "checking remote scanimage failed"
+fi
+log "checking remote scanimage succeeded"
+
+cleanup() {
+    log "removing remote temporary pdf"
+    if ! ssh "$SSH_HOST" "rm -f -- '$REMOTE_PDF'"; then
+        die "removing remote temporary pdf failed"
+    fi
+    log "removing remote temporary pdf succeeded"
+}
+trap cleanup EXIT
+
+log "scanning document to remote pdf"
+if ! ssh "$SSH_HOST" \
+    "scanimage \
+        --device-name='$SCAN_DEVICE' \
+        --format=pdf \
+        --resolution 300 \
+        --mode Color \
+        --output-file='$REMOTE_PDF'"
+then
+    die "scanning document to remote pdf failed"
+fi
+log "scanning document to remote pdf succeeded"
+
+log "copying remote pdf to local file"
+if ! scp "$SSH_HOST:$REMOTE_PDF" "$LOCAL_PDF"; then
+    die "copying remote pdf to local file failed"
+fi
+log "copying remote pdf to local file succeeded"
